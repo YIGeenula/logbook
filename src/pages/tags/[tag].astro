@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
+
+  return tags.map((tag) => {
+    const filteredPosts = posts.filter((post) => post.data.tags.includes(tag));
+    const slug = tag
+      .toLowerCase()
+      .replace(/[\/\s]+/g, '-')
+      .replace(/[^a-z0-9-]/g, '');
+    return {
+      params: { tag: slug },
+      props: { tag, posts: filteredPosts, allPosts: posts },
+    };
+  });
+}
+
+const { tag, posts, allPosts } = Astro.props;
+const sortedPosts = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const categoryMap = new Map<string, number>();
+const allTags = new Set<string>();
+
+allPosts.forEach((p) => {
+  categoryMap.set(p.data.category, (categoryMap.get(p.data.category) || 0) + 1);
+  p.data.tags.forEach((t) => allTags.add(t));
+});
+
+const categoriesWithCount = Array.from(categoryMap.entries()).map(([name, count]) => ({
+  name,
+  count,
+}));
+---
+
+<BaseLayout
+  title={`#${tag} Articles | LogBook`}
+  description={`Explore all articles, tutorials, and analysis tagged with #${tag} on LogBook.`}
+>
+  <div class="max-w-[1140px] mx-auto px-4 py-8 md:py-12">
+    <!-- Breadcrumbs -->
+    <nav aria-label="Breadcrumbs" class="mb-6 text-xs text-text-light dark:text-slate-400">
+      <ol class="flex items-center gap-2">
+        <li><a href="/" class="hover:text-primary transition">Home</a></li>
+        <li>/</li>
+        <li><span>Tags</span></li>
+        <li>/</li>
+        <li class="text-text-dark dark:text-white font-medium" aria-current="page">#{tag}</li>
+      </ol>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      <div class="lg:col-span-8">
+        <header class="border-b border-border dark:border-border-dark pb-6 mb-8">
+          <div class="inline-block px-3 py-1 rounded text-xs font-semibold bg-primary/10 text-primary border border-primary/20 mb-3">
+            Tag Archive
+          </div>
+          <h1 class="text-3xl font-bold font-secondary text-text-dark dark:text-white mb-2">
+            #{tag}
+          </h1>
+          <p class="text-[14px] text-text-light dark:text-slate-400">
+            Showing {sortedPosts.length} published {sortedPosts.length === 1 ? 'article' : 'articles'} matching this topic.
+          </p>
+        </header>
+
+        <div class="space-y-4">
+          {sortedPosts.map((post) => (
+            <ArticleCard post={post} />
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-4">
+        <Sidebar
+          recentPosts={allPosts}
+          categories={categoriesWithCount}
+          tags={Array.from(allTags)}
+        />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://modernblogger.pages.dev',
+  site: 'https://logbook-phi-eight.vercel.app',
   integrations: [
     tailwind({
       applyBaseStyles: false,

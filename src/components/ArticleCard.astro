@@ -48,14 +48,21 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
       <li>•</li>
       <li>Date : <span class="text-text-dark dark:text-slate-300 font-medium">{formattedDate}</span></li>
       <li>•</li>
-      <li>Categories : <span class="text-primary font-medium">{category}</span></li>
+      <li>
+        Categories : 
+        <a href={`/categories/${category.toLowerCase().replace(/\s+/g, '-').replace(/&/g, 'and')}`} class="text-primary font-medium hover:underline">
+          {category}
+        </a>
+      </li>
       {tags.length > 0 && (
         <>
           <li>•</li>
           <li>
             Tags :
             {tags.slice(0, 2).map((tag) => (
-              <span class="ml-1 text-primary">#{tag}</span>
+              <a href={`/tags/${tag.toLowerCase().replace(/[\/\s]+/g, '-').replace(/[^a-z0-9-]/g, '')}`} class="ml-1 text-primary hover:underline">
+                #{tag}
+              </a>
             ))}
           </li>
         </>

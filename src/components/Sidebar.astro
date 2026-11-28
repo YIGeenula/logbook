@@ -39,23 +39,19 @@ const {
     </div>
   </div>
 
-  <!-- Author About Widget -->
+  <!-- Publication Overview Widget -->
   <div class="widget">
-    <h4 class="widget-title"><span>Hi, I Am John Doe</span></h4>
+    <h4 class="widget-title"><span>About LogBook</span></h4>
     <div class="flex items-start gap-4">
-      <img
-        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80"
-        alt="John Doe"
-        width="90"
-        height="120"
-        class="w-[85px] h-[115px] object-cover rounded shadow-sm shrink-0"
-      />
+      <div class="w-[70px] h-[70px] rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold font-secondary text-2xl shrink-0">
+        LB
+      </div>
       <div class="text-[13px] text-text-light dark:text-slate-400 space-y-2">
         <p class="leading-relaxed">
-          Lead systems architect & UI explorer writing about modern web ergonomics, Astro architectures, and performance engineering.
+          LogBook is an independent technical journal documenting modern web architecture, cloud systems, and high-performance frontend engineering.
         </p>
         <div class="flex items-center gap-3 text-text-dark dark:text-gray-300 pt-1">
-          <a href="/about" class="text-xs font-semibold text-primary hover:underline">Know More →</a>
+          <a href="/about" class="text-xs font-semibold text-primary hover:underline">Editorial Masthead →</a>
         </div>
       </div>
     </div>
@@ -69,19 +65,22 @@ const {
     <div class="widget">
       <h4 class="widget-title"><span>Categories</span></h4>
       <ul class="space-y-2 text-[14px]">
-        {categories.map((cat) => (
-          <li>
-            <a
-              href={`/?category=${encodeURIComponent(cat.name)}`}
-              class="flex items-center justify-between text-text-light dark:text-slate-400 hover:text-primary transition py-1 border-b border-dashed border-gray-100 dark:border-slate-800"
-            >
-              <span>{cat.name}</span>
-              <span class="text-xs bg-gray-100 dark:bg-slate-800 text-text-dark dark:text-gray-300 px-2 py-0.5 rounded-full">
-                {cat.count}
-              </span>
-            </a>
-          </li>
-        ))}
+        {categories.map((cat) => {
+          const categorySlug = cat.name.toLowerCase().replace(/\s+/g, '-').replace(/&/g, 'and');
+          return (
+            <li>
+              <a
+                href={`/categories/${categorySlug}`}
+                class="flex items-center justify-between text-text-light dark:text-slate-400 hover:text-primary transition py-1 border-b border-dashed border-gray-100 dark:border-slate-800"
+              >
+                <span>{cat.name}</span>
+                <span class="text-xs bg-gray-100 dark:bg-slate-800 text-text-dark dark:text-gray-300 px-2 py-0.5 rounded-full">
+                  {cat.count}
+                </span>
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </div>
   )}
@@ -119,11 +118,11 @@ const {
   <!-- Tags Widget -->
   {tags.length > 0 && (
     <div class="widget">
-      <h4 class="widget-title"><span>Tags</span></h4>
-      <div class="flex flex-wrap gap-2">
+      <h4 class="widget-title"><span>Popular Tags</span></h4>
+      <div class="flex flex-wrap gap-2 pt-1">
         {tags.map((tag) => (
           <a
-            href={`/?search=${encodeURIComponent(tag)}`}
+            href={`/tags/${tag.toLowerCase().replace(/[\/\s]+/g, '-').replace(/[^a-z0-9-]/g, '')}`}
             class="px-2.5 py-1 text-xs rounded bg-gray-100 dark:bg-[#191c22] text-text-light dark:text-slate-400 hover:bg-primary hover:text-white transition"
           >
             #{tag}

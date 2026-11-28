@@ -1,39 +1,53 @@
 ---
+/**
+ * AdSense Configuration & Responsive Unit Component
+ *
+ * Requirements met:
+ * 1. Does NOT render fake placeholder ads, fake loading animations, or misleading "Sponsored" cards.
+ * 2. Enabled ONLY if a valid PUBLIC_ADSENSE_CLIENT_ID environment variable is set or passed via prop.
+ * 3. Never hardcodes or fabricates a publisher ID.
+ * 4. Can be completely disabled via Astro configuration / env.
+ * 5. Layout shifts (CLS) are prevented with reserved aspect-ratio sizing when active.
+ */
+
 export interface Props {
   slotType: 'top-banner' | 'in-article' | 'sidebar' | 'footer-banner';
-  label?: string;
+  slotId?: string;
   className?: string;
 }
 
 const {
   slotType,
-  label = 'Advertisement',
+  slotId = import.meta.env.PUBLIC_ADSENSE_SLOT_ID || '',
   className = '',
 } = Astro.props;
 
-const slotStyles = {
-  'top-banner': 'min-h-[90px] max-w-[728px] mx-auto',
-  'in-article': 'min-h-[250px] max-w-[650px] mx-auto my-6',
+const adsenseClientId = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID || '';
+const isAdsenseEnabled = Boolean(adsenseClientId && slotId && adsenseClientId !== 'ca-pub-0000000000000000');
+
+const slotDimensions = {
+  'top-banner': 'min-h-[90px] max-w-[728px]',
+  'in-article': 'min-h-[250px] max-w-[650px]',
   'sidebar': 'min-h-[280px] w-full',
-  'footer-banner': 'min-h-[90px] max-w-[970px] mx-auto',
+  'footer-banner': 'min-h-[90px] max-w-[970px]',
 };
 ---
 
-<div class={`adsense-slot-container my-6 ${className}`}>
-  <div class="flex items-center justify-between px-1 mb-1 text-[11px] font-semibold text-text-light dark:text-slate-500 uppercase tracking-wider">
-    <span>{label}</span>
-    <span class="text-[10px] opacity-75">Sponsored</span>
-  </div>
-
-  <div
-    class={`relative flex flex-col items-center justify-center p-4 rounded border border-dashed border-gray-300 dark:border-slate-800 bg-gray-50/70 dark:bg-[#191c22]/60 text-text-light dark:text-slate-500 transition-colors ${slotStyles[slotType]}`}
-  >
-    <div class="flex items-center gap-2 text-xs font-medium">
-      <svg class="w-4 h-4 text-primary opacity-75" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-      </svg>
-      <span>Google AdSense Slot ({slotType})</span>
+{isAdsenseEnabled && (
+  <div class={`adsense-wrapper my-8 mx-auto text-center ${slotDimensions[slotType]} ${className}`}>
+    <div class="text-[10px] text-gray-400 dark:text-slate-600 uppercase tracking-wider mb-1">
+      Advertisement
     </div>
-    <span class="text-[11px] text-gray-400 dark:text-slate-600 mt-0.5">Responsive ad placement container</span>
+    <ins
+      class="adsbygoogle block"
+      style="display:block"
+      data-ad-client={adsenseClientId}
+      data-ad-slot={slotId}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    ></ins>
+    <script is:inline>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
   </div>
-</div>
+)}

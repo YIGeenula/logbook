@@ -42,7 +42,7 @@ const categoriesWithCount = Array.from(categoryMap.entries()).map(([name, count]
   count,
 }));
 
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://modernblogger.pages.dev').href;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://logbook-phi-eight.vercel.app').href;
 ---
 
 <BaseLayout
@@ -66,7 +66,24 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://modernbl
   />
 
   <div class="max-w-[1140px] mx-auto px-4 py-8 md:py-10">
-    <!-- Top Ad Slot -->
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="Breadcrumbs" class="mb-6 text-xs text-text-light dark:text-slate-400">
+      <ol class="flex items-center gap-2 flex-wrap">
+        <li><a href="/" class="hover:text-primary transition">Home</a></li>
+        <li>/</li>
+        <li>
+          <a href={`/categories/${post.data.category.toLowerCase().replace(/\s+/g, '-').replace(/&/g, 'and')}`} class="hover:text-primary transition">
+            {post.data.category}
+          </a>
+        </li>
+        <li>/</li>
+        <li class="text-text-dark dark:text-white font-medium truncate max-w-xs sm:max-w-md" aria-current="page">
+          {post.data.title}
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Top Ad Slot (renders only when configured) -->
     <AdSlot slotType="top-banner" label="Article Top Banner" className="mb-8" />
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
@@ -89,7 +106,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://modernbl
             <li>•</li>
             <li>Date : <span class="font-medium text-text-dark dark:text-slate-300">{formattedDate}</span></li>
             <li>•</li>
-            <li>Category : <span class="text-primary font-medium">{post.data.category}</span></li>
+            <li>Category : <a href={`/categories/${post.data.category.toLowerCase().replace(/\s+/g, '-').replace(/&/g, 'and')}`} class="text-primary font-medium hover:underline">{post.data.category}</a></li>
             <li>•</li>
             <li>{post.data.readingTime}</li>
           </ul>
@@ -128,7 +145,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://modernbl
           <span class="text-xs font-semibold text-text-dark dark:text-white uppercase">Tags:</span>
           {post.data.tags.map((tag) => (
             <a
-              href={`/?search=${encodeURIComponent(tag)}`}
+              href={`/tags/${tag.toLowerCase().replace(/[\/\s]+/g, '-').replace(/[^a-z0-9-]/g, '')}`}
               class="px-2.5 py-1 text-xs rounded bg-gray-100 dark:bg-[#191c22] text-text-light dark:text-slate-400 hover:bg-primary hover:text-white transition"
             >
               #{tag}
@@ -149,6 +166,34 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://modernbl
             <p class="text-[13px] text-text-light dark:text-slate-400">{post.data.author.bio}</p>
           </div>
         </div>
+
+        <!-- Related Articles Navigation -->
+        {allPosts.filter((p) => p.slug !== post.slug && p.data.category === post.data.category).length > 0 && (
+          <div class="mt-10 pt-8 border-t border-border dark:border-border-dark">
+            <h3 class="text-lg font-bold font-secondary text-text-dark dark:text-white mb-4">
+              Related in {post.data.category}
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {allPosts
+                .filter((p) => p.slug !== post.slug && p.data.category === post.data.category)
+                .slice(0, 2)
+                .map((rel) => (
+                  <a
+                    href={`/blog/${rel.slug}`}
+                    class="p-4 rounded border border-border dark:border-border-dark bg-white dark:bg-[#191c22] hover:border-primary transition group"
+                  >
+                    <span class="text-xs text-primary font-semibold">{rel.data.category}</span>
+                    <h4 class="text-sm font-semibold font-secondary text-text-dark dark:text-white group-hover:text-primary transition mt-1 line-clamp-2">
+                      {rel.data.title}
+                    </h4>
+                    <span class="text-xs text-text-light dark:text-slate-500 mt-2 block">
+                      {rel.data.readingTime}
+                    </span>
+                  </a>
+                ))}
+            </div>
+          </div>
+        )}
       </article>
 
       <!-- Sidebar Column -->

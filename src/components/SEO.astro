@@ -62,5 +62,13 @@ const siteName = 'LogBook';
   rel="stylesheet"
 />
 
-<!-- Google AdSense Verification Placeholder -->
-<meta name="google-adsense-account" content="ca-pub-0000000000000000" />
+{import.meta.env.PUBLIC_ADSENSE_CLIENT_ID && import.meta.env.PUBLIC_ADSENSE_CLIENT_ID !== 'ca-pub-0000000000000000' && (
+  <>
+    <meta name="google-adsense-account" content={import.meta.env.PUBLIC_ADSENSE_CLIENT_ID} />
+    <script
+      async
+      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${import.meta.env.PUBLIC_ADSENSE_CLIENT_ID}`}
+      crossorigin="anonymous"
+    ></script>
+  </>
+)}

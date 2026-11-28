@@ -22,7 +22,7 @@ const {
   canonicalUrl,
 } = Astro.props;
 
-const siteUrl = Astro.site?.origin || 'https://modernblogger.pages.dev';
+const siteUrl = Astro.site?.origin || 'https://logbook-phi-eight.vercel.app';
 const fullImageUrl = heroImage.startsWith('http') ? heroImage : `${siteUrl}${heroImage}`;
 
 const schema = {
@@ -40,11 +40,14 @@ const schema = {
   'author': {
     '@type': 'Person',
     'name': author.name,
+    'jobTitle': author.title || 'Contributor',
+    'description': author.bio,
     'image': author.avatar,
   },
   'publisher': {
     '@type': 'Organization',
-    'name': 'AuraBlog',
+    'name': 'LogBook',
+    'url': siteUrl,
     'logo': {
       '@type': 'ImageObject',
       'url': `${siteUrl}/favicon.svg`,

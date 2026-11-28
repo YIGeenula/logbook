@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('blog');
+const categoryMap = new Map<string, number>();
+const allTags = new Set<string>();
+
+posts.forEach((p) => {
+  categoryMap.set(p.data.category, (categoryMap.get(p.data.category) || 0) + 1);
+  p.data.tags.forEach((t) => allTags.add(t));
+});
+
+const categoriesWithCount = Array.from(categoryMap.entries()).map(([name, count]) => ({
+  name,
+  count,
+}));
+---
+
+<BaseLayout
+  title="Editorial Policy & Integrity Standards | LogBook"
+  description="Learn about LogBook's editorial standards, research methodology, AI content disclosure, fact-checking practices, and correction guidelines."
+>
+  <div class="max-w-[1140px] mx-auto px-4 py-8 md:py-12">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumbs" class="mb-6 text-xs text-text-light dark:text-slate-400">
+      <ol class="flex items-center gap-2">
+        <li><a href="/" class="hover:text-primary transition">Home</a></li>
+        <li>/</li>
+        <li class="text-text-dark dark:text-white font-medium" aria-current="page">Editorial Policy</li>
+      </ol>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      <div class="lg:col-span-8 space-y-8">
+        <header class="border-b border-border dark:border-border-dark pb-6">
+          <div class="inline-block px-3 py-1 rounded text-xs font-semibold bg-primary/10 text-primary border border-primary/20 mb-3">
+            Editorial Integrity
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-bold font-secondary text-text-dark dark:text-white mb-3">
+            Editorial Policy & Guidelines
+          </h1>
+          <p class="text-[15px] text-text-light dark:text-slate-400 leading-relaxed">
+            Our code of practice governing how we research, write, verify, update, and disclose content across the LogBook publication.
+          </p>
+        </header>
+
+        <div class="space-y-6 text-[15px] leading-relaxed text-text-dark dark:text-slate-300">
+          <h2 class="text-2xl font-bold font-secondary text-text-dark dark:text-white">1. Topic Selection & Research Standards</h2>
+          <p>
+            LogBook selects topics based on practical relevance to software developers, systems architects, and UI engineers. We focus on durable engineering principles rather than transient hype. Every technical guide requires:
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li>Review of authoritative documentation and official specifications (e.g., W3C, MDN, cloud vendor documentation).</li>
+            <li>Local or staging validation of code samples to verify syntax, runtime behavior, and compatibility.</li>
+            <li>Clear explanation of trade-offs, potential drawbacks, and failure scenarios.</li>
+          </ul>
+
+          <h2 class="text-2xl font-bold font-secondary text-text-dark dark:text-white pt-2">2. Fact-Checking & Code Verification</h2>
+          <p>
+            Technical claims—such as performance comparisons, algorithmic complexities, and security considerations—must be substantiated with clear technical reasoning, official documentation, or reproducible benchmarks. We do not invent statistics, testing results, or benchmarks.
+          </p>
+
+          <h2 class="text-2xl font-bold font-secondary text-text-dark dark:text-white pt-2">3. Responsible AI-Assisted Content Disclosure</h2>
+          <p>
+            While automated tooling and AI assistants can aid in researching edge cases, generating boilerplate examples, or proofreading, <strong>all published content is subject to strict editorial review</strong>. We enforce the following rules:
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li>No unverified, fully automated article generation.</li>
+            <li>All technical code samples must be verified by a human developer.</li>
+            <li>Content must provide genuine insight, clear explanations, and real value beyond what generic search queries produce.</li>
+          </ul>
+
+          <h2 class="text-2xl font-bold font-secondary text-text-dark dark:text-white pt-2">4. Advertising & Affiliate Disclosures</h2>
+          <p>
+            To maintain reader trust, LogBook enforces strict separation between editorial content and advertising:
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><strong>Clear Labeling:</strong> Any advertising units or sponsored placements are explicitly labeled as "Advertisement" or "Sponsored".</li>
+            <li><strong>Affiliate Links:</strong> If an article contains affiliate links where LogBook earns a commission upon a purchase, the article will display a prominent disclosure at the top, and all such links will carry <code>rel="sponsored nofollow"</code> attributes.</li>
+            <li><strong>Editorial Independence:</strong> Advertisers and sponsors have no editorial control over our analysis, technical conclusions, or recommendations.</li>
+          </ul>
+
+          <h2 class="text-2xl font-bold font-secondary text-text-dark dark:text-white pt-2">5. Corrections & Errata Policy</h2>
+          <p>
+            When errors (factual, grammatical, or technical) are identified, we correct them transparently:
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li>Minor typographical fixes are implemented directly.</li>
+            <li>Substantive technical corrections (such as a bug fix in a code sample) include an updated date notice at the top of the article.</li>
+            <li>Readers can report errors directly through our <a href="/contact" class="text-primary hover:underline font-medium">Contact Desk</a>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4">
+        <Sidebar
+          recentPosts={posts}
+          categories={categoriesWithCount}
+          tags={Array.from(allTags)}
+        />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

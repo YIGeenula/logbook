@@ -1,71 +1,85 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const lastUpdated = 'November 28, 2026';
+const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || 'legal@logbook-journal.org';
 ---
 
 <BaseLayout
-  title="Terms of Service | AuraBlog"
-  description="Terms and conditions governing the use, intellectual property, and editorial content of AuraBlog."
+  title="Terms of Service | LogBook"
+  description="Terms and conditions governing the use, intellectual property, code licensing, and disclaimers for the LogBook publication."
 >
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-    <header class="mb-12 border-b border-slate-200 dark:border-slate-800 pb-8">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20 mb-4">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumbs" class="mb-6 text-xs text-text-light dark:text-slate-400">
+      <ol class="flex items-center gap-2">
+        <li><a href="/" class="hover:text-primary transition">Home</a></li>
+        <li>/</li>
+        <li class="text-text-dark dark:text-white font-medium" aria-current="page">Terms of Service</li>
+      </ol>
+    </nav>
+
+    <header class="mb-10 border-b border-border dark:border-border-dark pb-6">
+      <div class="inline-block px-3 py-1 rounded text-xs font-semibold bg-primary/10 text-primary border border-primary/20 mb-3">
         Platform Terms
       </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">
+      <h1 class="text-3xl sm:text-4xl font-bold font-secondary text-text-dark dark:text-white mb-2">
         Terms of Service
       </h1>
-      <p class="text-xs text-slate-500 dark:text-slate-400">
-        Effective Date: January 1, 2026 • Last Updated: November 2026
+      <p class="text-xs text-text-light dark:text-slate-400">
+        Effective Date: January 1, 2026 • Last Reviewed: {lastUpdated}
       </p>
     </header>
 
-    <div class="prose prose-slate dark:prose-invert max-w-none space-y-8 text-slate-700 dark:text-slate-300">
+    <div class="prose prose-slate dark:prose-invert max-w-none space-y-8 text-[15px] leading-relaxed text-text-dark dark:text-slate-300">
       <section>
-        <h2 class="text-xl font-bold text-slate-900 dark:text-white">1. Acceptance of Terms</h2>
+        <h2 class="text-xl font-bold font-secondary text-text-dark dark:text-white">1. Acceptance of Terms</h2>
         <p>
-          By accessing and browsing <strong>AuraBlog</strong> (<code>https://modernblogger.pages.dev</code>), you agree to comply with and be bound by these Terms of Service, applicable laws, and relevant copyright regulations. If you do not agree with any part of these terms, you are prohibited from using this site.
+          By accessing and browsing <strong>LogBook</strong> (<code>https://logbook-phi-eight.vercel.app</code>), you agree to comply with and be bound by these Terms of Service, applicable laws, and relevant copyright regulations. If you do not agree with any portion of these terms, you should discontinue using this website.
         </p>
       </section>
 
       <section>
-        <h2 class="text-xl font-bold text-slate-900 dark:text-white">2. Intellectual Property & Code Snippet Licensing</h2>
+        <h2 class="text-xl font-bold font-secondary text-text-dark dark:text-white">2. Intellectual Property & Code Licensing</h2>
         <p>
-          All editorial essays, analysis, original schematics, and UI illustrations published on this site are the exclusive property of AuraBlog and protected by international intellectual property treaties.
+          The original written articles, editorial commentary, and design assets published on LogBook are the intellectual property of LogBook and protected by international copyright laws.
         </p>
-        <p class="text-sm bg-slate-100 dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
-          <strong>Code Excerpts:</strong> All open-source code snippets, architectural algorithms, and configuration templates presented within technical guides are granted under the permissive <strong>MIT License</strong> for commercial and educational use unless otherwise specified.
+        <div class="p-4 rounded border border-border dark:border-border-dark bg-gray-50 dark:bg-[#191c22] my-3">
+          <strong class="text-text-dark dark:text-white block mb-1">Open-Source Code Snippets (MIT License):</strong>
+          <p class="text-xs text-text-light dark:text-slate-400">
+            All code snippets, algorithms, configuration examples, and architecture blueprints provided within our technical guides are granted under the permissive <strong>MIT License</strong>. You are free to inspect, adapt, and incorporate these snippets into your personal or commercial software projects without attribution royalties.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold font-secondary text-text-dark dark:text-white">3. Technical & Educational Disclaimers</h2>
+        <p>
+          All information and code implementations are provided for educational and informational purposes on an "as-is" and "as-available" basis. While our editorial desk tests code patterns, software libraries and cloud specifications evolve rapidly. LogBook makes no warranties regarding the complete fitness, security, or error-free execution of code patterns in all production environments. Readers are responsible for validating implementations within their own testing infrastructure.
         </p>
       </section>
 
       <section>
-        <h2 class="text-xl font-bold text-slate-900 dark:text-white">3. Technical Disclaimers</h2>
+        <h2 class="text-xl font-bold font-secondary text-text-dark dark:text-white">4. External Links and Third-Party Resources</h2>
         <p>
-          Technical materials and code architectures are provided on an "as-is" and "as-available" basis without warranties of any kind. While our editorial team rigorously verifies code snippets in sandboxed environments, software updates in external dependencies may alter behaviors. AuraBlog is not liable for runtime failures, database anomalies, or infrastructure downtime resulting from implementing code patterns.
+          Articles may contain links to external documentation, open-source repositories, or reference materials. LogBook does not control and is not responsible for the content, privacy practices, or availability of third-party websites.
         </p>
       </section>
 
       <section>
-        <h2 class="text-xl font-bold text-slate-900 dark:text-white">4. Advertising and Third-Party Links</h2>
+        <h2 class="text-xl font-bold font-secondary text-text-dark dark:text-white">5. Limitation of Liability</h2>
         <p>
-          AuraBlog incorporates display advertisements (via networks including Google AdSense) and links to external developer documentation or open-source repositories. We do not endorse or take responsibility for content, privacy protocols, or products offered on external third-party sites.
+          To the fullest extent permitted by applicable law, LogBook and its contributors shall not be held liable for any indirect, incidental, or consequential damages resulting from the use or inability to use the website, tutorials, or referenced code samples.
         </p>
       </section>
 
-      <section>
-        <h2 class="text-xl font-bold text-slate-900 dark:text-white">5. Governing Law</h2>
+      <section class="pt-6 border-t border-border dark:border-border-dark">
+        <h2 class="text-xl font-bold font-secondary text-text-dark dark:text-white">6. Contact Information</h2>
         <p>
-          These Terms of Service are governed by and construed in accordance with the laws of the State of California, United States, without regard to its conflict of law provisions.
+          For legal inquiries, copyright concerns, or licensing clarification, please contact our legal desk:
         </p>
-      </section>
-
-      <section class="pt-6 border-t border-slate-200 dark:border-slate-800">
-        <h2 class="text-xl font-bold text-slate-900 dark:text-white">6. Inquiries Regarding Terms</h2>
-        <p>
-          Direct all legal notices and licensing inquiries to:
-        </p>
-        <p class="text-sm font-semibold text-brand-600 dark:text-brand-400">
-          Legal Department: <a href="mailto:legal@aurablog.dev" class="underline">legal@aurablog.dev</a><br />
-          Or submit via our official <a href="/contact" class="underline">Contact Desk</a>.
+        <p class="text-sm font-semibold text-primary pt-1">
+          Email: <a href={`mailto:${contactEmail}`} class="underline">{contactEmail}</a>
         </p>
       </section>
     </div>

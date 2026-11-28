@@ -19,39 +19,86 @@ const categoriesWithCount = Array.from(categoryMap.entries()).map(([name, count]
 ---
 
 <BaseLayout
-  title="About LogBook - Mission & Editorial Standards"
-  description="Discover the mission, editorial standards, and authorship behind LogBook."
+  title="About LogBook - Independent Engineering & Web Architecture Journal"
+  description="Learn about LogBook's mission, technical focus, editorial standards, and commitment to clear, code-backed engineering analysis."
 >
   <div class="max-w-[1140px] mx-auto px-4 py-8 md:py-12">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumbs" class="mb-6 text-xs text-text-light dark:text-slate-400">
+      <ol class="flex items-center gap-2">
+        <li><a href="/" class="hover:text-primary transition">Home</a></li>
+        <li>/</li>
+        <li class="text-text-dark dark:text-white font-medium" aria-current="page">About LogBook</li>
+      </ol>
+    </nav>
+
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
       <div class="lg:col-span-8 space-y-8">
         <header class="border-b border-border dark:border-border-dark pb-6">
-          <h1 class="text-3xl font-bold font-secondary text-text-dark dark:text-white mb-3">
+          <h1 class="text-3xl sm:text-4xl font-bold font-secondary text-text-dark dark:text-white mb-3">
             About LogBook
           </h1>
-          <p class="text-[15px] text-text-light dark:text-slate-400">
-            A minimalist online journal documenting software design, web architecture, and developer tools.
+          <p class="text-[16px] text-text-light dark:text-slate-400 leading-relaxed">
+            An independent online journal documenting modern web architecture, cloud systems, and high-readability digital experiences.
           </p>
         </header>
 
         <div class="space-y-6 text-[15px] leading-relaxed text-text-dark dark:text-slate-300">
+          <h2 class="text-2xl font-bold font-secondary text-text-dark dark:text-white">Our Purpose & Mission</h2>
           <p>
-            Welcome to <strong>LogBook</strong>. We are a community of passionate software engineers, technical writers, and designers committed to sharing high-quality, practical knowledge.
+            Founded as an independent technical publication, <strong>LogBook</strong> was built to provide clarity amidst the noise of fast-paced web technology. In an era where online tutorials frequently rely on automated summaries and surface-level overviews, LogBook is dedicated to practical, code-backed engineering essays and architectural analyses.
+          </p>
+          <p>
+            We focus on software systems that prioritize speed, resilience, accessibility, and architectural longevity. Our work covers static site generation, event-driven backends, modern CSS ergonomics, and technical search standards.
           </p>
 
-          <h3 class="text-xl font-semibold font-secondary text-text-dark dark:text-white pt-2">Our Mission</h3>
+          <h2 class="text-2xl font-bold font-secondary text-text-dark dark:text-white pt-2">Topics We Cover</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">
+            <div class="p-4 rounded border border-border dark:border-border-dark bg-gray-50 dark:bg-[#191c22]">
+              <h3 class="font-semibold text-text-dark dark:text-white mb-1">Web Systems & Architecture</h3>
+              <p class="text-xs text-text-light dark:text-slate-400">
+                Islands architecture, edge rendering, Core Web Vitals optimization, and static site delivery.
+              </p>
+            </div>
+            <div class="p-4 rounded border border-border dark:border-border-dark bg-gray-50 dark:bg-[#191c22]">
+              <h3 class="font-semibold text-text-dark dark:text-white mb-1">Editorial Design & UI</h3>
+              <p class="text-xs text-text-light dark:text-slate-400">
+                Fluid typography scales, high-contrast dark modes, accessibility (WCAG), and modern CSS standards.
+              </p>
+            </div>
+            <div class="p-4 rounded border border-border dark:border-border-dark bg-gray-50 dark:bg-[#191c22]">
+              <h3 class="font-semibold text-text-dark dark:text-white mb-1">Cloud & Distributed Systems</h3>
+              <p class="text-xs text-text-light dark:text-slate-400">
+                Event-driven messaging, idempotent consumer design, telemetry tracing, and resilient microservices.
+              </p>
+            </div>
+            <div class="p-4 rounded border border-border dark:border-border-dark bg-gray-50 dark:bg-[#191c22]">
+              <h3 class="font-semibold text-text-dark dark:text-white mb-1">Technical SEO & Web Standards</h3>
+              <p class="text-xs text-text-light dark:text-slate-400">
+                Schema.org JSON-LD structured data, canonical integrity, semantic HTML5, and crawl budget mechanics.
+              </p>
+            </div>
+          </div>
+
+          <h2 class="text-2xl font-bold font-secondary text-text-dark dark:text-white pt-2">Editorial Accountability & Authorship</h2>
           <p>
-            In an era of noisy summaries and content farms, LogBook focuses on well-crafted, code-backed engineering essays. Every pattern and architecture discussed on this publication is tested in production or local benchmark environments.
+            Articles on LogBook are created and maintained under specialized editorial desks: the <em>Engineering Desk</em>, the <em>Design Desk</em>, and the <em>Technical Standards Desk</em>. Rather than assigning fabricated bios or simulated credentials, all articles reflect verified editorial review and practical validation.
           </p>
 
-          <div class="p-5 rounded border border-border dark:border-border-dark bg-gray-50 dark:bg-[#191c22]">
-            <h4 class="text-base font-semibold font-secondary text-text-dark dark:text-white mb-2">Editorial Principles</h4>
-            <ul class="list-disc pl-5 space-y-1.5 text-[14px] text-text-light dark:text-slate-400">
-              <li>Absolute technical accuracy and transparent code examples.</li>
-              <li>Clear disclosure of sponsored placements and advertisements.</li>
-              <li>Zero deceptive layouts; fast, accessible reading for all devices.</li>
+          <div class="p-5 rounded-lg border border-primary/30 bg-primary/5 space-y-2">
+            <h3 class="text-base font-semibold font-secondary text-text-dark dark:text-white">Our Core Commitments</h3>
+            <ul class="list-disc pl-5 space-y-1.5 text-sm text-text-light dark:text-slate-300">
+              <li><strong>Zero Deceptive Ads:</strong> No fake download buttons, deceptive layout shifts, or disguised sponsored links.</li>
+              <li><strong>Originality & Depth:</strong> Every article is designed to provide actionable value, verified code snippets, and clear context.</li>
+              <li><strong>Transparent Corrections:</strong> Any factual or typographical updates are promptly noted in the article header.</li>
+              <li><strong>Reader First:</strong> We keep pages lightweight, accessible across devices, and free from intrusive popups.</li>
             </ul>
           </div>
+
+          <h2 class="text-2xl font-bold font-secondary text-text-dark dark:text-white pt-2">Contact & Feedback</h2>
+          <p>
+            We welcome inquiries, feedback, and technical corrections from our readers. Please visit our <a href="/contact" class="text-primary hover:underline font-medium">Contact Desk</a> to get in touch with the LogBook editorial team.
+          </p>
         </div>
       </div>
 

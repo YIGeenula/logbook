@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://modernblogger.pages.dev/sitemap-index.xml
+Sitemap: https://logbook-phi-eight.vercel.app/sitemap-index.xml

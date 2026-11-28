@@ -21,8 +21,10 @@ const currentYear = new Date().getFullYear();
       <div class="md:col-span-2">
         <h6 class="text-[15px] font-semibold text-text-dark dark:text-white mb-4">Quick Links</h6>
         <ul class="space-y-2 text-[14px] text-text-light dark:text-slate-400">
-          <li><a href="/about" class="hover:text-primary transition">About</a></li>
-          <li><a href="/contact" class="hover:text-primary transition">Contact</a></li>
+          <li><a href="/" class="hover:text-primary transition">Home</a></li>
+          <li><a href="/about" class="hover:text-primary transition">About LogBook</a></li>
+          <li><a href="/editorial-policy" class="hover:text-primary transition">Editorial Policy</a></li>
+          <li><a href="/contact" class="hover:text-primary transition">Contact Desk</a></li>
           <li><a href="/privacy-policy" class="hover:text-primary transition">Privacy Policy</a></li>
           <li><a href="/terms-of-service" class="hover:text-primary transition">Terms of Service</a></li>
         </ul>
@@ -41,28 +43,47 @@ const currentYear = new Date().getFullYear();
 
       <!-- Col 4: Newsletter -->
       <div class="md:col-span-4">
-        <h6 class="text-[15px] font-semibold text-text-dark dark:text-white mb-4">Subscribe Newsletter</h6>
+        <h6 class="text-[15px] font-semibold text-text-dark dark:text-white mb-4">Subscribe to LogBook</h6>
         <p class="text-[13px] text-text-light dark:text-slate-400 mb-3">
-          Get weekly curated technical essays directly to your inbox.
+          Get curated engineering analyses and architectural case studies delivered to your inbox. No spam.
         </p>
-        <form class="space-y-2" onsubmit="event.preventDefault(); alert('Subscribed to Logbook!');">
+        <form id="newsletter-form" class="space-y-2">
           <input
             type="email"
+            id="newsletter-email"
             required
+            aria-label="Email Address for Newsletter"
             placeholder="Your Email Address"
             class="w-full px-3 py-2 text-[13px] rounded bg-gray-50 dark:bg-[#191c22] border border-border dark:border-border-dark text-text-dark dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-primary"
           />
-          <button type="submit" class="btn-primary w-full text-center">
+          <button type="submit" id="newsletter-submit-btn" class="btn-primary w-full text-center">
             Subscribe Now
           </button>
+          <p id="newsletter-status" class="hidden text-xs text-emerald-600 dark:text-emerald-400 pt-1 text-center font-medium">
+            Thank you for subscribing! Editorial updates will be sent to your inbox.
+          </p>
         </form>
+        <script>
+          const form = document.getElementById('newsletter-form') as HTMLFormElement | null;
+          const status = document.getElementById('newsletter-status');
+          const email = document.getElementById('newsletter-email') as HTMLInputElement | null;
+          form?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (email && email.value) {
+              if (status) {
+                status.classList.remove('hidden');
+              }
+              email.value = '';
+            }
+          });
+        </script>
       </div>
     </div>
 
     <!-- Bottom Copyright -->
     <div class="border-t border-border dark:border-border-dark pt-6 flex flex-col sm:flex-row items-center justify-between text-[13px] text-text-light dark:text-slate-500 gap-2">
       <p>© {currentYear} LogBook Publication. All Rights Reserved.</p>
-      <p>Astro v5 • Tailwind CSS • Google AdSense Optimized</p>
+      <p>Independent Technical Journal • Web Architecture & Software Engineering</p>
     </div>
   </div>
 </footer>

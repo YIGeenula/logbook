@@ -1,84 +1,98 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const lastUpdated = 'November 28, 2026';
+const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || 'privacy@logbook-journal.org';
 ---
 
 <BaseLayout
-  title="Privacy Policy | AuraBlog"
-  description="Comprehensive privacy disclosure in full accordance with Google AdSense terms, GDPR, CCPA, and global data privacy standards."
+  title="Privacy Policy | LogBook"
+  description="Transparent disclosure of LogBook's privacy practices, data handling, cookies, analytics, and advertising policies."
 >
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-    <header class="mb-12 border-b border-slate-200 dark:border-slate-800 pb-8">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20 mb-4">
-        Legal Transparency
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumbs" class="mb-6 text-xs text-text-light dark:text-slate-400">
+      <ol class="flex items-center gap-2">
+        <li><a href="/" class="hover:text-primary transition">Home</a></li>
+        <li>/</li>
+        <li class="text-text-dark dark:text-white font-medium" aria-current="page">Privacy Policy</li>
+      </ol>
+    </nav>
+
+    <header class="mb-10 border-b border-border dark:border-border-dark pb-6">
+      <div class="inline-block px-3 py-1 rounded text-xs font-semibold bg-primary/10 text-primary border border-primary/20 mb-3">
+        Compliance & Data Protection
       </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">
+      <h1 class="text-3xl sm:text-4xl font-bold font-secondary text-text-dark dark:text-white mb-2">
         Privacy Policy
       </h1>
-      <p class="text-xs text-slate-500 dark:text-slate-400">
-        Effective Date: January 1, 2026 • Last Reviewed: November 2026
+      <p class="text-xs text-text-light dark:text-slate-400">
+        Effective Date: January 1, 2026 • Last Reviewed: {lastUpdated}
       </p>
     </header>
 
-    <div class="prose prose-slate dark:prose-invert max-w-none space-y-8 text-slate-700 dark:text-slate-300">
+    <div class="prose prose-slate dark:prose-invert max-w-none space-y-8 text-[15px] leading-relaxed text-text-dark dark:text-slate-300">
       <section>
-        <h2 class="text-xl font-bold text-slate-900 dark:text-white">1. Overview and Commitment</h2>
+        <h2 class="text-xl font-bold font-secondary text-text-dark dark:text-white">1. Introduction & Scope</h2>
         <p>
-          At <strong>AuraBlog</strong> ("we", "us", or "our"), accessible at <code>https://modernblogger.pages.dev</code>, we respect the privacy of our readers. This Privacy Policy details our procedures regarding the collection, utilization, and protection of information when you navigate our platform.
+          Welcome to <strong>LogBook</strong> ("we", "our", or "the Publication"), accessible at <code>https://logbook-phi-eight.vercel.app</code>. We believe that privacy is a foundational user right. This Privacy Policy details how we collect, utilize, and protect your information when you visit and read LogBook.
         </p>
       </section>
 
-      <section class="p-6 rounded-2xl border border-brand-500/30 bg-brand-50/40 dark:bg-brand-950/20">
-        <h2 class="text-xl font-bold text-slate-900 dark:text-white">2. Google AdSense & Advertising Cookies (Crucial Disclosure)</h2>
+      <section>
+        <h2 class="text-xl font-bold font-secondary text-text-dark dark:text-white">2. Information We Collect</h2>
+        <p>LogBook is built on a static, minimal-footprint architecture. We strictly minimize data collection:</p>
+        <ul class="list-disc pl-5 space-y-2 text-sm">
+          <li><strong>Directly Provided Information:</strong> When you submit a message via our Contact form or subscribe to our newsletter, you provide your name and email address. This data is used solely to respond to your specific inquiry or deliver editorial notifications. We never sell or rent your personal information to third-party data brokers.</li>
+          <li><strong>Server Log Files:</strong> Standard web hosting platforms (such as Vercel) automatically record standard technical log entries when assets are requested. These records may include IP addresses, browser user-agent strings, referring URLs, and request timestamps. These logs are used purely for diagnostic reliability, security mitigation, and performance monitoring.</li>
+        </ul>
+      </section>
+
+      <section class="p-6 rounded-lg border border-primary/30 bg-primary/5">
+        <h2 class="text-xl font-bold font-secondary text-text-dark dark:text-white">3. Third-Party Advertising & Cookie Disclosures</h2>
         <p>
-          We partner with third-party vendors, including <strong>Google AdSense</strong>, to serve advertisements when you visit our website.
+          LogBook is architected to support display advertising networks, including <strong>Google AdSense</strong>. When active, third-party advertising vendors may deploy cookies or similar tracking identifiers to serve relevant ads based on previous visits to this or other websites:
         </p>
         <ul class="list-disc pl-5 space-y-2 text-sm mt-3">
-          <li><strong>DoubleClick DART Cookie</strong>: Google, as a third-party vendor, uses cookies to serve ads on AuraBlog based on your previous visits to our website or other websites across the Internet.</li>
-          <li><strong>Opt-Out Options</strong>: Users may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" class="text-brand-500 underline">Google Ads Settings</a> or through the <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-brand-500 underline">Network Advertising Initiative</a>.</li>
-          <li>Third-party ad networks may also measure ad campaign effectiveness or personalize ad content. We do not have access to or direct control over cookies set by these advertisers.</li>
+          <li><strong>Google AdSense & DoubleClick:</strong> Google uses cookies to serve advertisements on sites participating in the Google advertising ecosystem.</li>
+          <li><strong>Opting Out of Personalized Advertising:</strong> Readers may opt out of personalized Google advertising at any time by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" class="text-primary underline">Google Ad Settings</a>. You may also opt out of third-party vendor tracking via the <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-primary underline">Network Advertising Initiative</a>.</li>
+          <li>LogBook does not employ intrusive ad injection scripts, disguised download buttons, or deceptive interstitial popups.</li>
         </ul>
       </section>
 
       <section>
-        <h2 class="text-xl font-bold text-slate-900 dark:text-white">3. Log Files & Diagnostics</h2>
+        <h2 class="text-xl font-bold font-secondary text-text-dark dark:text-white">4. Local Storage & Functional Cookies</h2>
         <p>
-          AuraBlog follows standard industry procedures using server log files. The data collected by log files includes internet protocol (IP) addresses, browser specification types, Internet Service Providers (ISP), date and timestamp signatures, referring/exit pages, and click counts. These are not linked to personally identifiable information and are strictly analyzed for server load diagnostics, bot mitigation, and regional performance optimization.
+          We use browser <code>localStorage</code> solely to remember your chosen visual theme (Dark or Light mode). No personal identifying information or cross-site tracking tokens are stored within this mechanism.
         </p>
       </section>
 
       <section>
-        <h2 class="text-xl font-bold text-slate-900 dark:text-white">4. GDPR Privacy Rights (Data Protection Regulation)</h2>
-        <p>Under the GDPR, European Union residents possess explicit rights:</p>
-        <ul class="list-disc pl-5 space-y-1 text-sm">
-          <li>The right to access copies of any personal records held.</li>
-          <li>The right to rectification of inaccurate or incomplete data.</li>
-          <li>The right to complete erasure ("Right to be Forgotten").</li>
-          <li>The right to restrict processing or lodge complaints with a supervisory authority.</li>
+        <h2 class="text-xl font-bold font-secondary text-text-dark dark:text-white">5. Your Rights Under GDPR & CCPA/CPRA</h2>
+        <p>
+          Regardless of your jurisdiction, we respect fundamental privacy rights. In accordance with regulations such as the General Data Protection Regulation (GDPR) and the California Consumer Privacy Act (CCPA/CPRA):
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5 text-sm">
+          <li><strong>Right of Access:</strong> You may request confirmation of whether we hold any personal information regarding you.</li>
+          <li><strong>Right to Rectification & Deletion:</strong> You may request the correction or complete deletion of contact details submitted via our contact forms.</li>
+          <li><strong>Do Not Sell:</strong> We do not sell, trade, or monetize personal reader information.</li>
         </ul>
       </section>
 
       <section>
-        <h2 class="text-xl font-bold text-slate-900 dark:text-white">5. CCPA/CPRA Privacy Notice (California Residents)</h2>
+        <h2 class="text-xl font-bold font-secondary text-text-dark dark:text-white">6. Children's Online Privacy (COPPA)</h2>
         <p>
-          California consumers have the right to request disclosure of personal data categories collected, request deletion of personal information, and demand we do not sell or share their personal information. AuraBlog does not sell reader data to data brokers.
+          LogBook publishes technical engineering content intended for general professional audiences and does not knowingly collect data from children under the age of 13. If you believe a child has provided contact details to us, please reach out so we can promptly delete the information.
         </p>
       </section>
 
-      <section>
-        <h2 class="text-xl font-bold text-slate-900 dark:text-white">6. Children's Online Privacy Protection (COPPA)</h2>
+      <section class="pt-6 border-t border-border dark:border-border-dark">
+        <h2 class="text-xl font-bold font-secondary text-text-dark dark:text-white">7. Privacy Inquiries</h2>
         <p>
-          Protecting children online is an absolute priority. AuraBlog does not knowingly collect any Personal Identifiable Information from children under the age of 13. If you believe your child submitted such data through our forms, please contact us immediately, and we will expunge such records promptly.
+          To exercise your data privacy rights, report concerns, or ask questions regarding this policy, please contact our compliance desk:
         </p>
-      </section>
-
-      <section class="pt-6 border-t border-slate-200 dark:border-slate-800">
-        <h2 class="text-xl font-bold text-slate-900 dark:text-white">7. Contacting the Compliance Officer</h2>
-        <p>
-          For questions, privacy requests, or data erasure demands, please contact:
-        </p>
-        <p class="text-sm font-semibold text-brand-600 dark:text-brand-400">
-          Email: <a href="mailto:privacy@aurablog.dev" class="underline">privacy@aurablog.dev</a><br />
-          Mailing: Aura Media Group Compliance Office, 100 Montgomery St, Suite 1800, San Francisco, CA 94104
+        <p class="text-sm font-semibold text-primary pt-1">
+          Email: <a href={`mailto:${contactEmail}`} class="underline">{contactEmail}</a>
         </p>
       </section>
     </div>
