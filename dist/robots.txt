@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://modernblogger.pages.dev/sitemap-index.xml

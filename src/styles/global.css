@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-body-light text-[#4a4d52] dark:bg-body-dark dark:text-text-muted font-primary antialiased min-h-screen flex flex-col;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-secondary text-text-dark dark:text-text-white font-semibold;
+    line-height: 1.35;
+  }
+}
+
+/* Logbook Style Buttons */
+.btn-primary {
+  @apply inline-block px-6 py-2.5 bg-primary text-white text-xs font-semibold uppercase tracking-wider rounded transition-all hover:bg-primary-hover shadow-sm;
+}
+
+.btn-outline-primary {
+  @apply inline-block px-5 py-2 border border-primary text-primary hover:bg-primary hover:text-white text-xs font-semibold uppercase tracking-wider rounded transition-all;
+}
+
+/* Logbook Header Underline Title */
+.widget-title {
+  @apply relative text-base font-semibold mb-6 pb-2.5 text-text-dark dark:text-text-white border-b border-border dark:border-border-dark;
+}
+
+.widget-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 45px;
+  height: 2px;
+  background-color: #ce8460;
+}
+
+/* Post Meta Info */
+.post-meta {
+  @apply flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-text-light dark:text-slate-400 my-2.5;
+}
+
+.meta-link {
+  @apply hover:text-primary transition-colors;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(206, 132, 96, 0.4);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(206, 132, 96, 0.7);
+}

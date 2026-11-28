@@ -1,0 +1,73 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+const navItems = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+  { href: '/privacy-policy', label: 'Privacy' },
+  { href: '/terms-of-service', label: 'Terms' },
+];
+---
+
+<header class="header sticky top-0 z-40 bg-white/95 dark:bg-[#121418]/95 backdrop-blur-sm border-b border-border dark:border-border-dark transition-colors">
+  <div class="max-w-[1140px] mx-auto px-4 h-[75px] flex items-center justify-between">
+    <!-- LogBook Branding -->
+    <a href="/" class="flex items-center gap-2.5">
+      <div class="flex items-center tracking-tighter">
+        <span class="text-2xl font-bold font-secondary text-text-dark dark:text-white">Log</span>
+        <span class="text-2xl font-bold font-secondary text-primary">Book</span>
+      </div>
+      <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2"></span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden lg:flex items-center space-x-7">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class="text-[14px] font-medium font-secondary tracking-wide text-text-dark hover:text-primary dark:text-gray-200 dark:hover:text-primary transition-colors"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Right Side Actions: Theme Toggle & Search Trigger -->
+    <div class="flex items-center gap-3">
+      <ThemeToggle />
+      
+      <!-- Mobile Menu Toggle Button -->
+      <button
+        id="nav-toggle-btn"
+        aria-label="Toggle navigation menu"
+        class="lg:hidden p-2 text-text-dark dark:text-white hover:text-primary focus:outline-none"
+      >
+        <svg id="menu-open-icon" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Dropdown -->
+  <div id="mobile-nav" class="hidden lg:hidden border-t border-border dark:border-border-dark bg-white dark:bg-[#191c22] px-4 py-4 space-y-3">
+    {navItems.map((item) => (
+      <a
+        href={item.href}
+        class="block text-[15px] font-medium text-text-dark hover:text-primary dark:text-gray-200 dark:hover:text-primary py-1"
+      >
+        {item.label}
+      </a>
+    ))}
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('nav-toggle-btn');
+  const mobileNav = document.getElementById('mobile-nav');
+
+  toggleBtn?.addEventListener('click', () => {
+    mobileNav?.classList.toggle('hidden');
+  });
+</script>

@@ -1,0 +1,28 @@
+---
+---
+
+<div id="reading-progress-container" class="fixed top-[75px] left-0 w-full h-[3px] bg-transparent z-50 pointer-events-none">
+  <div
+    id="reading-progress-bar"
+    class="h-full bg-primary w-0 transition-all duration-75 ease-out shadow-sm"
+  ></div>
+</div>
+
+<script>
+  const updateProgress = () => {
+    const progressBar = document.getElementById('reading-progress-bar');
+    if (!progressBar) return;
+
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    
+    if (docHeight > 0) {
+      const scrollPercent = (scrollTop / docHeight) * 100;
+      progressBar.style.width = `${Math.min(100, Math.max(0, scrollPercent))}%`;
+    }
+  };
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+</script>

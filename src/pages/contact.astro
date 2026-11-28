@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('blog');
+const categoryMap = new Map<string, number>();
+const allTags = new Set<string>();
+
+posts.forEach((p) => {
+  categoryMap.set(p.data.category, (categoryMap.get(p.data.category) || 0) + 1);
+  p.data.tags.forEach((t) => allTags.add(t));
+});
+
+const categoriesWithCount = Array.from(categoryMap.entries()).map(([name, count]) => ({
+  name,
+  count,
+}));
+---
+
+<BaseLayout
+  title="Contact Us | LogBook"
+  description="Send inquiries, suggestions, or editorial feedback to the LogBook team."
+>
+  <div class="max-w-[1140px] mx-auto px-4 py-8 md:py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      <!-- Contact Form -->
+      <div class="lg:col-span-8">
+        <header class="border-b border-border dark:border-border-dark pb-6 mb-8">
+          <h1 class="text-3xl font-bold font-secondary text-text-dark dark:text-white mb-2">
+            Contact LogBook
+          </h1>
+          <p class="text-[14px] text-text-light dark:text-slate-400">
+            Have questions or feedback? Fill out the form below to get in touch with our team.
+          </p>
+        </header>
+
+        <form action="https://api.web3forms.com/submit" method="POST" class="space-y-5">
+          <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
+          <input type="hidden" name="subject" value="Contact Form Submission - LogBook" />
+          <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="name" class="block text-xs font-semibold text-text-dark dark:text-white uppercase mb-2">
+                Your Name <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                placeholder="John Doe"
+                class="w-full px-4 py-2.5 rounded border border-border dark:border-border-dark bg-white dark:bg-[#191c22] text-text-dark dark:text-white text-sm focus:outline-none focus:border-primary"
+              />
+            </div>
+            <div>
+              <label for="email" class="block text-xs font-semibold text-text-dark dark:text-white uppercase mb-2">
+                Email Address <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder="john@example.com"
+                class="w-full px-4 py-2.5 rounded border border-border dark:border-border-dark bg-white dark:bg-[#191c22] text-text-dark dark:text-white text-sm focus:outline-none focus:border-primary"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="message" class="block text-xs font-semibold text-text-dark dark:text-white uppercase mb-2">
+              Your Message <span class="text-red-500">*</span>
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              required
+              placeholder="Write your message here..."
+              class="w-full px-4 py-2.5 rounded border border-border dark:border-border-dark bg-white dark:bg-[#191c22] text-text-dark dark:text-white text-sm focus:outline-none focus:border-primary"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            Send Message
+          </button>
+        </form>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="lg:col-span-4">
+        <Sidebar
+          recentPosts={posts}
+          categories={categoriesWithCount}
+          tags={Array.from(allTags)}
+        />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

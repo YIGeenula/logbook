@@ -1,0 +1,44 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SEO from '../components/SEO.astro';
+import '../styles/global.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  articleDate?: string;
+  authorName?: string;
+  type?: 'website' | 'article';
+}
+
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <SEO {...props} />
+    <!-- Theme flash prevention -->
+    <script is:inline>
+      const getInitialTheme = () => {
+        const persisted = window.localStorage.getItem('theme');
+        if (typeof persisted === 'string') return persisted;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      };
+      if (getInitialTheme() === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    </script>
+  </head>
+  <body class="bg-body-light dark:bg-body-dark text-[#4a4d52] dark:text-text-muted min-h-screen flex flex-col font-primary transition-colors duration-150">
+    <Header />
+    <main class="flex-grow">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('blog');
+const categoryMap = new Map<string, number>();
+const allTags = new Set<string>();
+
+posts.forEach((p) => {
+  categoryMap.set(p.data.category, (categoryMap.get(p.data.category) || 0) + 1);
+  p.data.tags.forEach((t) => allTags.add(t));
+});
+
+const categoriesWithCount = Array.from(categoryMap.entries()).map(([name, count]) => ({
+  name,
+  count,
+}));
+---
+
+<BaseLayout
+  title="About LogBook - Mission & Editorial Standards"
+  description="Discover the mission, editorial standards, and authorship behind LogBook."
+>
+  <div class="max-w-[1140px] mx-auto px-4 py-8 md:py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      <div class="lg:col-span-8 space-y-8">
+        <header class="border-b border-border dark:border-border-dark pb-6">
+          <h1 class="text-3xl font-bold font-secondary text-text-dark dark:text-white mb-3">
+            About LogBook
+          </h1>
+          <p class="text-[15px] text-text-light dark:text-slate-400">
+            A minimalist online journal documenting software design, web architecture, and developer tools.
+          </p>
+        </header>
+
+        <div class="space-y-6 text-[15px] leading-relaxed text-text-dark dark:text-slate-300">
+          <p>
+            Welcome to <strong>LogBook</strong>. We are a community of passionate software engineers, technical writers, and designers committed to sharing high-quality, practical knowledge.
+          </p>
+
+          <h3 class="text-xl font-semibold font-secondary text-text-dark dark:text-white pt-2">Our Mission</h3>
+          <p>
+            In an era of noisy summaries and content farms, LogBook focuses on well-crafted, code-backed engineering essays. Every pattern and architecture discussed on this publication is tested in production or local benchmark environments.
+          </p>
+
+          <div class="p-5 rounded border border-border dark:border-border-dark bg-gray-50 dark:bg-[#191c22]">
+            <h4 class="text-base font-semibold font-secondary text-text-dark dark:text-white mb-2">Editorial Principles</h4>
+            <ul class="list-disc pl-5 space-y-1.5 text-[14px] text-text-light dark:text-slate-400">
+              <li>Absolute technical accuracy and transparent code examples.</li>
+              <li>Clear disclosure of sponsored placements and advertisements.</li>
+              <li>Zero deceptive layouts; fast, accessible reading for all devices.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4">
+        <Sidebar
+          recentPosts={posts}
+          categories={categoriesWithCount}
+          tags={Array.from(allTags)}
+        />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

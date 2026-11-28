@@ -1,0 +1,56 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  heroImage: string;
+  author: {
+    name: string;
+    avatar?: string;
+  };
+  canonicalUrl: string;
+}
+
+const {
+  title,
+  description,
+  pubDate,
+  updatedDate,
+  heroImage,
+  author,
+  canonicalUrl,
+} = Astro.props;
+
+const siteUrl = Astro.site?.origin || 'https://modernblogger.pages.dev';
+const fullImageUrl = heroImage.startsWith('http') ? heroImage : `${siteUrl}${heroImage}`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  'headline': title,
+  'description': description,
+  'image': [fullImageUrl],
+  'datePublished': pubDate.toISOString(),
+  'dateModified': updatedDate ? updatedDate.toISOString() : pubDate.toISOString(),
+  'mainEntityOfPage': {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+  },
+  'author': {
+    '@type': 'Person',
+    'name': author.name,
+    'image': author.avatar,
+  },
+  'publisher': {
+    '@type': 'Organization',
+    'name': 'AuraBlog',
+    'logo': {
+      '@type': 'ImageObject',
+      'url': `${siteUrl}/favicon.svg`,
+    },
+  },
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

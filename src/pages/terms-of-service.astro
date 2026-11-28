@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Terms of Service | AuraBlog"
+  description="Terms and conditions governing the use, intellectual property, and editorial content of AuraBlog."
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <header class="mb-12 border-b border-slate-200 dark:border-slate-800 pb-8">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20 mb-4">
+        Platform Terms
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">
+        Terms of Service
+      </h1>
+      <p class="text-xs text-slate-500 dark:text-slate-400">
+        Effective Date: January 1, 2026 • Last Updated: November 2026
+      </p>
+    </header>
+
+    <div class="prose prose-slate dark:prose-invert max-w-none space-y-8 text-slate-700 dark:text-slate-300">
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">1. Acceptance of Terms</h2>
+        <p>
+          By accessing and browsing <strong>AuraBlog</strong> (<code>https://modernblogger.pages.dev</code>), you agree to comply with and be bound by these Terms of Service, applicable laws, and relevant copyright regulations. If you do not agree with any part of these terms, you are prohibited from using this site.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">2. Intellectual Property & Code Snippet Licensing</h2>
+        <p>
+          All editorial essays, analysis, original schematics, and UI illustrations published on this site are the exclusive property of AuraBlog and protected by international intellectual property treaties.
+        </p>
+        <p class="text-sm bg-slate-100 dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+          <strong>Code Excerpts:</strong> All open-source code snippets, architectural algorithms, and configuration templates presented within technical guides are granted under the permissive <strong>MIT License</strong> for commercial and educational use unless otherwise specified.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">3. Technical Disclaimers</h2>
+        <p>
+          Technical materials and code architectures are provided on an "as-is" and "as-available" basis without warranties of any kind. While our editorial team rigorously verifies code snippets in sandboxed environments, software updates in external dependencies may alter behaviors. AuraBlog is not liable for runtime failures, database anomalies, or infrastructure downtime resulting from implementing code patterns.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">4. Advertising and Third-Party Links</h2>
+        <p>
+          AuraBlog incorporates display advertisements (via networks including Google AdSense) and links to external developer documentation or open-source repositories. We do not endorse or take responsibility for content, privacy protocols, or products offered on external third-party sites.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">5. Governing Law</h2>
+        <p>
+          These Terms of Service are governed by and construed in accordance with the laws of the State of California, United States, without regard to its conflict of law provisions.
+        </p>
+      </section>
+
+      <section class="pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">6. Inquiries Regarding Terms</h2>
+        <p>
+          Direct all legal notices and licensing inquiries to:
+        </p>
+        <p class="text-sm font-semibold text-brand-600 dark:text-brand-400">
+          Legal Department: <a href="mailto:legal@aurablog.dev" class="underline">legal@aurablog.dev</a><br />
+          Or submit via our official <a href="/contact" class="underline">Contact Desk</a>.
+        </p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
