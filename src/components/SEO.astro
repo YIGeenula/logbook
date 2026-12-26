@@ -7,6 +7,8 @@ export interface Props {
   authorName?: string;
   type?: 'website' | 'article';
   canonicalUrl?: string;
+  modifiedDate?: string;
+  noindex?: boolean;
 }
 
 const {
@@ -14,9 +16,11 @@ const {
   description = 'A clean, aesthetic and high performance modern blog built with Astro & Tailwind CSS, inspired by Logbook editorial aesthetics.',
   image = 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80',
   articleDate,
-  authorName = 'John Doe',
+  authorName = 'LogBook Editorial Desk',
   type = 'website',
-  canonicalUrl = Astro.url.href,
+  modifiedDate,
+  noindex = false,
+  canonicalUrl = new URL(Astro.url.pathname, Astro.site).href,
 } = Astro.props;
 
 const siteName = 'LogBook';
@@ -30,6 +34,7 @@ const siteName = 'LogBook';
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalUrl} />
+{noindex && <meta name="robots" content="noindex, follow" />}
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
@@ -39,20 +44,22 @@ const siteName = 'LogBook';
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={type} />
-<meta property="og:url" content={Astro.url} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:locale" content="en_US" />
 <meta property="og:site_name" content={siteName} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={new URL(image, Astro.site || Astro.url)} />
 {articleDate && <meta property="article:published_time" content={articleDate} />}
+{modifiedDate && <meta property="article:modified_time" content={modifiedDate} />}
 {authorName && <meta property="article:author" content={authorName} />}
 
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={Astro.url} />
-<meta property="twitter:title" content={title} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={new URL(image, Astro.site || Astro.url)} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalUrl} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={new URL(image, Astro.site || Astro.url)} />
 
 <!-- Google Fonts (Open Sans & Montserrat - Logbook Typography) -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />

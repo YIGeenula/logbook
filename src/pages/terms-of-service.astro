@@ -1,13 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
 
-const lastUpdated = 'November 28, 2026';
-const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || 'legal@logbook-journal.org';
+const lastUpdated = 'December 26, 2026';
+const contactEmail = SITE.contactEmail;
 ---
 
 <BaseLayout
-  title="Terms of Service | LogBook"
-  description="Terms and conditions governing the use, intellectual property, code licensing, and disclaimers for the LogBook publication."
+  title="Terms of Service & Disclaimer | LogBook"
+  description="Terms and conditions governing the use, intellectual property, and disclaimers for the LogBook publication."
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
     <!-- Breadcrumb -->
@@ -24,7 +25,7 @@ const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || 'legal@logbook-jour
         Platform Terms
       </div>
       <h1 class="text-3xl sm:text-4xl font-bold font-secondary text-text-dark dark:text-white mb-2">
-        Terms of Service
+        Terms of Service & Disclaimer
       </h1>
       <p class="text-xs text-text-light dark:text-slate-400">
         Effective Date: January 1, 2026 • Last Reviewed: {lastUpdated}
@@ -40,22 +41,16 @@ const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || 'legal@logbook-jour
       </section>
 
       <section>
-        <h2 class="text-xl font-bold font-secondary text-text-dark dark:text-white">2. Intellectual Property & Code Licensing</h2>
+        <h2 class="text-xl font-bold font-secondary text-text-dark dark:text-white">2. Intellectual Property</h2>
         <p>
           The original written articles, editorial commentary, and design assets published on LogBook are the intellectual property of LogBook and protected by international copyright laws.
         </p>
-        <div class="p-4 rounded border border-border dark:border-border-dark bg-gray-50 dark:bg-[#191c22] my-3">
-          <strong class="text-text-dark dark:text-white block mb-1">Open-Source Code Snippets (MIT License):</strong>
-          <p class="text-xs text-text-light dark:text-slate-400">
-            All code snippets, algorithms, configuration examples, and architecture blueprints provided within our technical guides are granted under the permissive <strong>MIT License</strong>. You are free to inspect, adapt, and incorporate these snippets into your personal or commercial software projects without attribution royalties.
-          </p>
-        </div>
       </section>
 
       <section>
-        <h2 class="text-xl font-bold font-secondary text-text-dark dark:text-white">3. Technical & Educational Disclaimers</h2>
+        <h2 class="text-xl font-bold font-secondary text-text-dark dark:text-white">3. Disclaimer: Not Financial or Legal Advice</h2>
         <p>
-          All information and code implementations are provided for educational and informational purposes on an "as-is" and "as-available" basis. While our editorial desk tests code patterns, software libraries and cloud specifications evolve rapidly. LogBook makes no warranties regarding the complete fitness, security, or error-free execution of code patterns in all production environments. Readers are responsible for validating implementations within their own testing infrastructure.
+          Content is provided for general information on an “as-is” basis. Nothing on LogBook is investment, financial, legal or export-compliance advice. Stock figures and charts may be approximate or out of date. Verify information with primary sources and consult a qualified professional before acting.
         </p>
       </section>
 
@@ -69,14 +64,14 @@ const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || 'legal@logbook-jour
       <section>
         <h2 class="text-xl font-bold font-secondary text-text-dark dark:text-white">5. Limitation of Liability</h2>
         <p>
-          To the fullest extent permitted by applicable law, LogBook and its contributors shall not be held liable for any indirect, incidental, or consequential damages resulting from the use or inability to use the website, tutorials, or referenced code samples.
+          To the fullest extent permitted by applicable law, LogBook and its contributors shall not be held liable for any indirect, incidental, or consequential damages resulting from the use or inability to use the website, or its content.
         </p>
       </section>
 
       <section class="pt-6 border-t border-border dark:border-border-dark">
         <h2 class="text-xl font-bold font-secondary text-text-dark dark:text-white">6. Contact Information</h2>
         <p>
-          For legal inquiries, copyright concerns, or licensing clarification, please contact our legal desk:
+          For legal inquiries, copyright concerns, or permissions, please contact our legal desk:
         </p>
         <p class="text-sm font-semibold text-primary pt-1">
           Email: <a href={`mailto:${contactEmail}`} class="underline">{contactEmail}</a>

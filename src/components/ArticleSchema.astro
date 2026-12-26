@@ -10,6 +10,8 @@ export interface Props {
     avatar?: string;
   };
   canonicalUrl: string;
+  video?: { src?: string; embedUrl?: string; poster: string; title: string; description: string; duration?: string; uploadDate: string; transcript?: string };
+  faqs?: { q: string; a: string }[];
 }
 
 const {
@@ -20,14 +22,18 @@ const {
   heroImage,
   author,
   canonicalUrl,
+  video,
+  faqs = [],
 } = Astro.props;
+const abs = (u: string) => new URL(u, Astro.site).href;
 
 const siteUrl = Astro.site?.origin || 'https://logbook-phi-eight.vercel.app';
 const fullImageUrl = heroImage.startsWith('http') ? heroImage : `${siteUrl}${heroImage}`;
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
+  '@type': 'NewsArticle',
+  'inLanguage': 'en-US',
   'headline': title,
   'description': description,
   'image': [fullImageUrl],
@@ -37,23 +43,29 @@ const schema = {
     '@type': 'WebPage',
     '@id': canonicalUrl,
   },
-  'author': {
-    '@type': 'Person',
-    'name': author.name,
-    'jobTitle': author.title || 'Contributor',
-    'description': author.bio,
-    'image': author.avatar,
-  },
+  'author': { '@type': 'Organization', 'name': author.name, 'url': abs('/about/') },
   'publisher': {
     '@type': 'Organization',
     'name': 'LogBook',
     'url': siteUrl,
     'logo': {
       '@type': 'ImageObject',
-      'url': `${siteUrl}/favicon.svg`,
+      'url': `${siteUrl}/logo.png`,
     },
   },
 };
+
+const videoSchema = video && (video.src || video.embedUrl) && {
+  '@context': 'https://schema.org', '@type': 'VideoObject',
+  name: video.title, description: video.description, thumbnailUrl: [abs(video.poster)],
+  uploadDate: video.uploadDate, duration: video.duration, transcript: video.embedUrl ? undefined : video.transcript,
+  ...(video.embedUrl ? { embedUrl: video.embedUrl } : { contentUrl: abs(video.src!) }),
+};
+const faqSchema = faqs.length > 0 && {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const ld = [schema, videoSchema, faqSchema].filter(Boolean);
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+{ld.map((s) => <script is:inline type="application/ld+json" set:html={JSON.stringify(s).replace(/</g, '\\u003c')} />)}

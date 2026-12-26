@@ -39,6 +39,7 @@ const categoriesWithCount = Array.from(categoryMap.entries()).map(([name, count]
 ---
 
 <BaseLayout
+  noindex={posts.length < 3}
   title={`#${tag} Articles | LogBook`}
   description={`Explore all articles, tutorials, and analysis tagged with #${tag} on LogBook.`}
 >

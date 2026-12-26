@@ -1,0 +1,90 @@
+---
+// Weekly points. Only the final value of each series is a quoted figure; the path is an illustrative approximation.
+const dates = ['2026-10-01','2026-10-08','2026-10-15','2026-10-22','2026-10-29','2026-11-05','2026-11-12','2026-11-19','2026-11-25','2026-12-03','2026-12-10','2026-12-17','2026-12-23'];
+const series = [
+  { label: 'ASML', color: '#2563eb', dash: false, data: [0,6.2,11.4,4.1,-3.8,-8.9,-4.6,-12.7,-9.8,-6.1,-10.9,-13.2,-15.4] },
+  { label: 'Chip Index', color: '#8b5cf6', dash: true, data: [0,5.1,9.3,2,-6.4,-12.8,-9.1,-18.6,-14.9,-12.2,-17.5,-19.8,-22] },
+  { label: 'Tokyo Electron', color: '#059669', dash: false, data: [0,3.8,6.5,-0.9,-9.7,-15.3,-11.8,-21.4,-18.2,-16,-20.6,-23.1,-24.3] },
+  { label: 'Applied Materials', color: '#dc2626', dash: false, data: [0,9.6,19,6.3,-8.2,-21.5,-17.4,-30.1,-26.8,-24.9,-31.7,-34.6,-37.3] },
+];
+const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+---
+<figure class="not-prose my-8 p-4 sm:p-5 rounded-lg border border-border dark:border-border-dark">
+  <h3 class="text-lg font-semibold">Chip Equipment Stocks Take a Beating</h3>
+  <p class="text-xs italic text-text-light dark:text-slate-400 mb-3">Shares slide as US curbs threaten China sales (Oct 1, 2026 – late Dec 2026, local currencies, rebased to zero)</p>
+  <div class="flex flex-wrap gap-2 mb-3" role="group" aria-label="Show or hide series">
+    {series.map((s, i) => (
+      <button type="button" data-series={i} aria-pressed="true" class="chip-legend inline-flex items-center gap-1.5 px-2 py-1 rounded border border-border dark:border-border-dark text-xs aria-[pressed=false]:opacity-40 aria-[pressed=false]:line-through">
+        <span class="inline-block w-4 border-t-[3px]" style={`border-color:${s.color};border-top-style:${s.dash ? 'dashed' : 'solid'}`}></span>
+        {s.label} <b>{s.data.at(-1)!.toFixed(1)}%</b>
+      </button>
+    ))}
+  </div>
+  <div class="relative w-full h-72 sm:h-96">
+    <canvas id="chip-chart" data-chart={JSON.stringify({ dates, series })} role="img" aria-label="Line chart: ASML, Chip Index, Tokyo Electron and Applied Materials fell between 15% and 37% from October 1 to late December 2026. Full values are in the table below."></canvas>
+  </div>
+  <figcaption class="mt-3 text-[11px] text-text-light dark:text-slate-400">Source: LSEC | Data approximated from published trend chart. End values are taken from that chart; weekly points in between are illustrative, not actual closing prices.</figcaption>
+  <details class="mt-2 text-xs">
+    <summary class="cursor-pointer">View chart data as a table</summary>
+    <div class="overflow-x-auto"><table class="w-full mt-2 text-right">
+      <thead><tr><th class="text-left">Week</th>{series.map((s) => <th class="px-2">{s.label}</th>)}</tr></thead>
+      <tbody>{dates.map((d, i) => <tr><td class="text-left">{fmt(d)}</td>{series.map((s) => <td class="px-2">{s.data[i].toFixed(1)}%</td>)}</tr>)}</tbody>
+    </table></div>
+  </details>
+</figure>
+
+<script>
+  import { Chart, LineController, LineElement, PointElement, LinearScale, CategoryScale, Tooltip, type Plugin } from 'chart.js';
+  Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryScale, Tooltip);
+
+  const canvas = document.getElementById('chip-chart') as HTMLCanvasElement | null;
+  if (canvas) {
+    const { dates, series } = JSON.parse(canvas.dataset.chart!);
+    const day = (d: string, year = false) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: year ? 'numeric' : undefined, timeZone: 'UTC' });
+    const crosshair: Plugin<'line'> = {
+      id: 'crosshair',
+      beforeDatasetsDraw(c) {
+        const a = c.tooltip?.getActiveElements();
+        if (!a?.length) return;
+        const { ctx, chartArea } = c;
+        ctx.save(); ctx.strokeStyle = '#9ca3af'; ctx.setLineDash([4, 4]); ctx.beginPath();
+        ctx.moveTo(a[0].element.x, chartArea.top); ctx.lineTo(a[0].element.x, chartArea.bottom); ctx.stroke(); ctx.restore();
+      },
+    };
+    const chart = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: dates.map((d: string) => day(d)),
+        datasets: series.map((s: any) => ({ label: s.label, data: s.data, borderColor: s.color, backgroundColor: s.color, borderDash: s.dash ? [7, 5] : [], borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 5, tension: 0.2 })),
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { tooltip: { callbacks: {
+          title: (i) => day(dates[i[0].dataIndex], true),
+          label: (i) => ` ${i.dataset.label}: ${i.dataIndex === dates.length - 1 ? '' : '≈ '}${Number(i.raw) > 0 ? '+' : ''}${Number(i.raw).toFixed(1)}%`,
+        } } },
+        scales: { x: { ticks: { maxRotation: 0, autoSkipPadding: 14 } }, y: { ticks: { callback: (v) => v + '%' } } },
+      },
+      plugins: [crosshair],
+    });
+    const theme = () => {
+      const dark = document.documentElement.classList.contains('dark');
+      for (const axis of ['x', 'y'] as const) {
+        const s = chart.options.scales![axis]!;
+        s.ticks!.color = dark ? '#cbd5e1' : '#4b5563';
+        s.grid = { color: dark ? '#2d333f' : '#e5e7eb' };
+      }
+      chart.update('none');
+    };
+    theme();
+    new MutationObserver(theme).observe(document.documentElement, { attributeFilter: ['class'] });
+    document.querySelectorAll<HTMLButtonElement>('.chip-legend').forEach((b) => b.addEventListener('click', () => {
+      const i = Number(b.dataset.series);
+      const show = !chart.isDatasetVisible(i);
+      chart.setDatasetVisibility(i, show);
+      b.setAttribute('aria-pressed', String(show));
+      chart.update();
+    }));
+  }
+</script>

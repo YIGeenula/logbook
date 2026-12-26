@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
 
-const lastUpdated = 'November 28, 2026';
-const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || 'privacy@logbook-journal.org';
+const lastUpdated = 'December 26, 2026';
+const contactEmail = SITE.contactEmail;
 ---
 
 <BaseLayout
@@ -43,7 +44,7 @@ const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || 'privacy@logbook-jo
         <h2 class="text-xl font-bold font-secondary text-text-dark dark:text-white">2. Information We Collect</h2>
         <p>LogBook is built on a static, minimal-footprint architecture. We strictly minimize data collection:</p>
         <ul class="list-disc pl-5 space-y-2 text-sm">
-          <li><strong>Directly Provided Information:</strong> When you submit a message via our Contact form or subscribe to our newsletter, you provide your name and email address. This data is used solely to respond to your specific inquiry or deliver editorial notifications. We never sell or rent your personal information to third-party data brokers.</li>
+          <li><strong>Directly Provided Information:</strong> When you submit a message via our Contact page, you provide your name, email address and message. This data is used solely to respond to your inquiry. We never sell or rent your personal information to third-party data brokers.</li>
           <li><strong>Server Log Files:</strong> Standard web hosting platforms (such as Vercel) automatically record standard technical log entries when assets are requested. These records may include IP addresses, browser user-agent strings, referring URLs, and request timestamps. These logs are used purely for diagnostic reliability, security mitigation, and performance monitoring.</li>
         </ul>
       </section>
@@ -56,6 +57,9 @@ const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || 'privacy@logbook-jo
         <ul class="list-disc pl-5 space-y-2 text-sm mt-3">
           <li><strong>Google AdSense & DoubleClick:</strong> Google uses cookies to serve advertisements on sites participating in the Google advertising ecosystem.</li>
           <li><strong>Opting Out of Personalized Advertising:</strong> Readers may opt out of personalized Google advertising at any time by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" class="text-primary underline">Google Ad Settings</a>. You may also opt out of third-party vendor tracking via the <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-primary underline">Network Advertising Initiative</a>.</li>
+          <li>Third-party vendors, including Google, use cookies (including the DoubleClick cookie) to serve ads based on a user's prior visits to this and other websites. See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" class="text-primary underline">how Google uses data from sites that use its services</a>.</li>
+          <li>Where the law requires it, we ask for consent before personalized advertising cookies are used.</li>
+          <li>US state residents (including California) may opt out of the “sharing” of personal information for targeted advertising through the controls above or by contacting us.</li>
           <li>LogBook does not employ intrusive ad injection scripts, disguised download buttons, or deceptive interstitial popups.</li>
         </ul>
       </section>
@@ -75,7 +79,7 @@ const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || 'privacy@logbook-jo
         <ul class="list-disc pl-5 space-y-1.5 text-sm">
           <li><strong>Right of Access:</strong> You may request confirmation of whether we hold any personal information regarding you.</li>
           <li><strong>Right to Rectification & Deletion:</strong> You may request the correction or complete deletion of contact details submitted via our contact forms.</li>
-          <li><strong>Do Not Sell:</strong> We do not sell, trade, or monetize personal reader information.</li>
+          <li><strong>Sale and Sharing:</strong> We do not sell contact details. Advertising cookies may count as “sharing” under some state laws; see section 3 to opt out.</li>
         </ul>
       </section>
 

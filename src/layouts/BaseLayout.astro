@@ -11,13 +11,15 @@ export interface Props {
   articleDate?: string;
   authorName?: string;
   type?: 'website' | 'article';
+  modifiedDate?: string;
+  noindex?: boolean;
 }
 
 const props = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
   <head>
     <SEO {...props} />
     <!-- Theme flash prevention -->

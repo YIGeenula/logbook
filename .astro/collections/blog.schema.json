@@ -85,6 +85,69 @@
           "type": "boolean",
           "default": false
         },
+        "takeaways": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "faqs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "q": {
+                "type": "string"
+              },
+              "a": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "q",
+              "a"
+            ],
+            "additionalProperties": false
+          },
+          "default": []
+        },
+        "video": {
+          "type": "object",
+          "properties": {
+            "src": {
+              "type": "string"
+            },
+            "embedUrl": {
+              "type": "string"
+            },
+            "poster": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "duration": {
+              "type": "string"
+            },
+            "uploadDate": {
+              "type": "string"
+            },
+            "transcript": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "poster",
+            "title",
+            "description",
+            "uploadDate"
+          ],
+          "additionalProperties": false
+        },
         "$schema": {
           "type": "string"
         }

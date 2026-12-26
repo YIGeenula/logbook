@@ -18,6 +18,13 @@ const blog = defineCollection({
     }),
     readingTime: z.string(),
     featured: z.boolean().default(false),
+    takeaways: z.array(z.string()).default([]),
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    video: z.object({
+      src: z.string().optional(), embedUrl: z.string().optional(), poster: z.string(),
+      title: z.string(), description: z.string(), duration: z.string().optional(),
+      uploadDate: z.string(), transcript: z.string().optional(),
+    }).optional(),
   }),
 });
 
